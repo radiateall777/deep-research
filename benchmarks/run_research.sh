@@ -44,12 +44,21 @@ for ablation in "${ABLATIONS[@]}"; do
 
   echo "Starting run for ablation: VERIFY=$VERIFY, DENOISE=$DENOISE, SUFFIX=$ABLATION_SUFFIX"
 
+  # python run_research_concurrent.py \
+  #   --benchmark drb \
+  #   --max_concurrent 5 \
+  #   --provider openai \
+  #   --model "qwen3-max${ABLATION_SUFFIX}" \
+  #   --max_loops 3
+
+  # LiveResearchBench
   python run_research_concurrent.py \
-    --benchmark drb \
-    --max_concurrent 5 \
-    --provider openai \
-    --model "qwen3-max${ABLATION_SUFFIX}" \
-    --max_loops 3
+  --benchmark lrb \
+  --provider openai \
+  --model "qwen3-max${ABLATION_SUFFIX}" \
+  --max_concurrent 5 \
+  --save_md \
+  --max_loops 3
 
   # Wait for a short duration between launches if desired, or let them run concurrently
   # sleep 5

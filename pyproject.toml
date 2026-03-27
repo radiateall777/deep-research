@@ -18,6 +18,8 @@ dependencies = [
     "tavily-python>=0.5.0",
     "datasets>=4.8.3",
     "huggingface-hub>=1.7.1",
+    "langgraph-cli[inmem]>=0.4.19",
+    "dashscope>=1.25.15",
 ]
 
 [project.optional-dependencies]

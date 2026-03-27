@@ -3,6 +3,10 @@ from typing import Optional, Dict, Any
 from openai import OpenAI
 import requests
 import logging
+from dotenv import load_dotenv
+
+project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+load_dotenv(os.path.join(project_dir, '.env'))
 
 
 logging.basicConfig(level=logging.WARNING)
@@ -105,10 +109,13 @@ class WebScrapingJinaTool:
                 'error': str(e)
             }
         
-jina_tool = WebScrapingJinaTool()
+_jina_tool = None
 
 def scrape_url(url: str) -> Dict[str, Any]:
-    return jina_tool(url)
+    global _jina_tool
+    if _jina_tool is None:
+        _jina_tool = WebScrapingJinaTool()
+    return _jina_tool(url)
     
 def call_model(user_prompt: str) -> str:
     client = AIClient(model=FACT_Model)

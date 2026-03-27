@@ -48,14 +48,14 @@ for ablation in "${ABLATIONS[@]}"; do
   #   --benchmark drb \
   #   --max_concurrent 5 \
   #   --provider openai \
-  #   --model "qwen3-max${ABLATION_SUFFIX}" \
+  #   --model "gpt-5${ABLATION_SUFFIX}" \
   #   --max_loops 3
 
   # LiveResearchBench
   python run_research_concurrent.py \
   --benchmark lrb \
   --provider openai \
-  --model "qwen3-max${ABLATION_SUFFIX}" \
+  --model "gpt-5${ABLATION_SUFFIX}" \
   --max_concurrent 5 \
   --save_md \
   --max_loops 3
